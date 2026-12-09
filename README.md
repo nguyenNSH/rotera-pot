@@ -13,7 +13,7 @@ Every round each player chips in a fixed USD amount in any listed token. The pot
 
 [![Demo video: a full 3-player game against practice bots](docs/screenshots/demo-poster.jpg)](docs/rotera-pot-demo.mp4)
 
-_Demo video: one full 3-player game against practice bots, on devnet. Waiting time is fast-forwarded._
+_Demo video: one full 3-player game against practice bots, on devnet. Waiting time is fast-forwarded. Music synthesised from code (`video/music.ts`)._
 
 | A live room: the pot is a bag of tokens, charted with CoinGecko data | Lobby: playable tokens with live CoinGecko price, liquidity and ±2% depth |
 |---|---|
