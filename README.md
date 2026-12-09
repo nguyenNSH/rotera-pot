@@ -1,6 +1,6 @@
 # Rotera Pot
 
-**A PvP pot game on the rules of a rotating savings circle (hụi, tanda, susu, ajo), on Solana, with prices and charts from the CoinGecko API.**
+**A PvP pot game on the rules of a rotating savings circle (tanda, susu, ajo), on Solana, with prices and charts from the CoinGecko API.**
 
 Every round each player chips in a fixed USD amount in any listed token. The pot is a bag of real-looking tokens, priced live by CoinGecko. Players watch the pot's charts and bid USDC to take it while it pumps; early takers pay interest to the players who wait. A one-time deposit covers every round a player could owe, so nobody can take a pot and run.
 
