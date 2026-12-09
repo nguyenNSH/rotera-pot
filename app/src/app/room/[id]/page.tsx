@@ -226,7 +226,7 @@ export default function RoomPage() {
 
   const statusLabel = c.status === 0 ? `Waiting for players ${c.joined}/${c.size}` : c.status === 1 ? `Round ${c.round} of ${c.size}` : "Finished";
   const shareText = (bagUsd: number) =>
-    encodeURIComponent(`I just took a ${money(bagUsd)} bag on Rotera Pot, a PvP pot game built on hụi rules. Prices by @coingecko_api, on @solana devnet.`);
+    encodeURIComponent(`I just took a ${money(bagUsd)} bag on Rotera Pot, a PvP pot game built on rotating savings circle rules. Prices by @coingecko_api, on @solana devnet.`);
 
   return (
     <div className="space-y-5">

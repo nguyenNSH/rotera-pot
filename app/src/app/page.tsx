@@ -59,8 +59,8 @@ export default function Lobby() {
             <span className="text-accent">Take the pot</span> when it pumps.
           </h1>
           <p className="mt-3 text-muted">
-            Rotera Pot turns <i>hụi</i> (tanda, susu, ajo): the rotating savings circle people already play with
-            friends, into a fast PvP game. The pot is a bag of tokens, live-priced by CoinGecko. Watch its charts, bid USDC to take it first, or
+            Rotera Pot turns the rotating savings circle (tanda, susu, ajo) that people already play with friends
+            into a fast PvP game. The pot is a bag of tokens, live-priced by CoinGecko. Watch its charts, bid USDC to take it first, or
             wait and collect the interest early takers pay.
           </p>
           <div className="mt-5 flex flex-wrap gap-2">
