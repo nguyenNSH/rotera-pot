@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey, Transaction, type TransactionInstruction } from "@solana/web3.js";
 import type { AnchorWallet } from "@solana/wallet-adapter-react";
-import { getProgram, roundPda } from "./rotera";
+import { ata, getProgram, roundPda } from "./rotera";
 import devnet from "./devnet.json";
 
 export const USDC_MINT = devnet.usdcMint ? new PublicKey(devnet.usdcMint) : null;
@@ -106,18 +106,23 @@ export async function loadPot(
   round: number,
   priceOf: (s: string) => number,
 ): Promise<PotItem[]> {
+  // The pot's vaults are the round PDA's token accounts, one per mint, at known addresses:
+  // read them all in one light call (the public devnet RPC throttles owner-wide token scans).
   const owner = roundPda(circle, round);
-  const res = await connection.getParsedTokenAccountsByOwner(owner, {
-    programId: new PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"),
-  });
+  const mints = Object.keys(MINT_TO_SYMBOL);
+  const res = await connection.getMultipleParsedAccounts(
+    mints.map((m) => ata(owner, new PublicKey(m))),
+    { commitment: "confirmed" },
+  );
   return res.value
-    .map((a) => {
-      const info = a.account.data.parsed.info as { mint: string; tokenAmount: { uiAmount: number } };
-      const symbol = MINT_TO_SYMBOL[info.mint] ?? "?";
-      const amount = info.tokenAmount.uiAmount ?? 0;
-      return { mint: info.mint, symbol, amount, usd: amount * priceOf(symbol) };
+    .map((acc, i) => {
+      const data = acc?.data;
+      if (!data || !("parsed" in data)) return null;
+      const amount = (data.parsed.info.tokenAmount?.uiAmount as number | null) ?? 0;
+      const symbol = MINT_TO_SYMBOL[mints[i]];
+      return { mint: mints[i], symbol, amount, usd: amount * priceOf(symbol) };
     })
-    .filter((x) => x.amount > 0);
+    .filter((x): x is PotItem => !!x && x.amount > 0);
 }
 
 /** Seconds left until `end` (unix seconds), ticking every second. */

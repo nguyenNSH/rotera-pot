@@ -59,7 +59,13 @@ export default function RoomPage() {
       const circle = await prog.account.circle.fetch(circleKey);
       setC(circle);
       setLoadError(null);
-      if (circle.round > 0) setPot(await loadPot(connection, circleKey, circle.round, priceOf));
+      if (circle.round > 0) {
+        try {
+          setPot(await loadPot(connection, circleKey, circle.round, priceOf));
+        } catch {
+          // keep the last pot on a throttled read; the next poll retries
+        }
+      }
       const last = circle.status === 2 ? circle.size : circle.round - 1;
       if (last > 0) {
         const keys = Array.from({ length: last }, (_, i) => roundPda(circleKey, i + 1));
