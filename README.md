@@ -4,12 +4,18 @@
 
 Every round each player chips in a fixed USD amount in any listed token. The pot is a bag of real-looking tokens, priced live by CoinGecko. Players watch the pot's charts and bid USDC to take it while it pumps; early takers pay interest to the players who wait. A one-time deposit covers every round a player could owe, so nobody can take a pot and run.
 
-- Live app: _coming soon (Vercel)_
+- **Live app: https://rotera-pot.vercel.app** (Solana devnet: connect Phantom in devnet mode, press "Get test tokens", create a room, then "Fill empty seats with bots" to play a full game alone)
 - Demo video: _coming soon_
 - Program (Solana devnet): [`EMKGuoXgcAQimZ1x55Vjm5beENTgRW8jPbX7vxWC51CA`](https://explorer.solana.com/address/EMKGuoXgcAQimZ1x55Vjm5beENTgRW8jPbX7vxWC51CA?cluster=devnet)
 - Track: Long Tail hackathon (CoinGecko API × Superteam), **Consumer Apps**. Everything in this repository was built from 1 December 2026.
 
-_Screenshots: coming soon._
+| A live room: the pot is a bag of tokens, charted with CoinGecko data | Lobby: playable tokens with live CoinGecko price, liquidity and ±2% depth |
+|---|---|
+| ![Room](docs/screenshots/room.jpg) | ![Lobby](docs/screenshots/lobby.jpg) |
+
+| Creating a room: deposit and what each seat gets |
+|---|
+| ![Create a room](docs/screenshots/create.jpg) |
 
 ---
 

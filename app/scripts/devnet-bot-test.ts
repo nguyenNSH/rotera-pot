@@ -7,7 +7,7 @@ import { Connection, Keypair, LAMPORTS_PER_SOL, PublicKey, SystemProgram, Transa
 import devnet from "../src/lib/devnet.json";
 import * as R from "../src/lib/rotera";
 
-const APP = "http://localhost:3000";
+const APP = process.env.APP || "http://localhost:3000";
 const conn = new Connection(devnet.rpc, "confirmed");
 const prog = R.getProgram(conn);
 const usdc = new PublicKey(devnet.usdcMint);
