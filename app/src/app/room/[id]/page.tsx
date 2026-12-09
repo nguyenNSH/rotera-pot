@@ -394,7 +394,11 @@ export default function RoomPage() {
         </div>
 
         <div className="space-y-5">
-          {!me && <div className="card text-sm text-muted">Connect a wallet to play.</div>}
+          {!me && (
+            <div className="card text-sm text-muted">
+              Connect a wallet to play. No wallet? <b>Select Wallet</b> → <b>Burner Wallet</b> plays instantly on devnet.
+            </div>
+          )}
 
           {me && c.status === 0 && myIndex < 0 && (
             <div className="card space-y-3">

@@ -6,7 +6,7 @@ import { useWallet } from "@solana/wallet-adapter-react";
 import { USDC_MINT, money, useProgram, useSend } from "@/lib/client";
 import { circlePda, createCircleIx, joinIx, usd } from "@/lib/rotera";
 
-const ROUND_OPTIONS = [2, 5, 10, 15, 30, 60, 120];
+const ROUND_OPTIONS = [1, 2, 5, 10, 15, 30, 60, 120];
 
 export default function CreateRoom() {
   const router = useRouter();
@@ -83,7 +83,7 @@ export default function CreateRoom() {
             <select id="len" className="input" value={minutes} onChange={(e) => setMinutes(Number(e.target.value))}>
               {ROUND_OPTIONS.map((m) => (
                 <option key={m} value={m}>
-                  {m < 60 ? `${m} minutes` : `${m / 60} hour${m > 60 ? "s" : ""}`}
+                  {m < 60 ? `${m} minute${m > 1 ? "s" : ""}` : `${m / 60} hour${m > 60 ? "s" : ""}`}
                 </option>
               ))}
             </select>

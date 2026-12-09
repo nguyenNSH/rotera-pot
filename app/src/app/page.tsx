@@ -71,6 +71,9 @@ export default function Lobby() {
               Join a room
             </a>
           </div>
+          <p className="mt-3 text-xs text-muted">
+            No wallet? Click <b>Select Wallet</b> → <b>Burner Wallet</b> to play instantly on devnet, then <b>Get test tokens</b>.
+          </p>
         </div>
         <div className="card space-y-3 text-sm">
           <h2 className="font-semibold">How a round works</h2>
