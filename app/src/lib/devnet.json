@@ -1,0 +1,17 @@
+{
+  "cluster": "devnet",
+  "rpc": "https://api.devnet.solana.com",
+  "programId": "EMKGuoXgcAQimZ1x55Vjm5beENTgRW8jPbX7vxWC51CA",
+  "serverPubkey": "FyxZKYmkttCVEDahhpKcNingQcDa9UadrYXkfBcyiuxf",
+  "usdcMint": "4j3RKDzzUGXVCoMyKFE2XW81sYjNYsm2oLHBYnbgvoky",
+  "mints": {
+    "SOL": "Bss9jopDwvoHVW8LDk44LtN3eLC8Eo4UW8DEzoUwSs86",
+    "JUP": "DQtEpFSXm5mCNNqagz7yiBpbQd8bjcxZFLDD5aHfcVeo",
+    "WIF": "2MBZCaLvYYd2ziRPGUz3MoCLL1v9hEEMb7ELfJDzXG3X",
+    "PENGU": "Cr5iBXRo1L7STUKZYvvQcJeLA6QhrEcANcJ6JDHTokD3",
+    "POPCAT": "7QgoN7vK7VWibXnwRmAbtKQosBB9rk7HHhbJiAjg6A5C",
+    "TRUMP": "7DathHrUdo6Tm6338zfBmiDzYnEuqSyejfu7PJMJnX3J",
+    "RAY": "3DH1ugzUnffUE7UBBdg3QjS2DEvByhBbYacmqQEnVXQQ",
+    "FARTCOIN": "Hp9D6F7NnxeChQ5mVxwUpfvYNvUx3EgyFQGRefhvf15A"
+  }
+}

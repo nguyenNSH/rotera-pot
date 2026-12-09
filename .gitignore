@@ -1,0 +1,19 @@
+# secrets: never commit
+.env
+.env.*
+!.env.example
+keys/
+*.keypair.json
+*-keypair.json
+
+# build output
+node_modules/
+.next/
+target/
+.anchor/
+test-ledger/
+.DS_Store
+
+# internal notes (kept local)
+BRIEF.md
+SETUP.md
